@@ -1,0 +1,207 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #0a0a0f;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #0a0a0f;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(6, 182, 212, 0.28);
+  color: #ffffff;
+}
+
+.glass-panel {
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: rgba(22, 22, 30, 0.58);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.pipeline-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.pipeline-step {
+  position: relative;
+  min-height: 108px;
+  border: 1px solid rgba(59, 130, 246, 0.28);
+  border-radius: 8px;
+  background: rgba(10, 10, 15, 0.52);
+  padding: 16px;
+  font-family: Geist, Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #e4e1e9;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pipeline-step:hover {
+  transform: translateY(-3px);
+  border-color: rgba(6, 182, 212, 0.58);
+  box-shadow: 0 0 24px rgba(6, 182, 212, 0.12);
+}
+
+.pipeline-index {
+  display: block;
+  margin-bottom: 18px;
+  font-family: "Geist Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #f59e0b;
+}
+
+.pipeline-link {
+  position: absolute;
+  top: 50%;
+  right: -14px;
+  z-index: 2;
+  width: 14px;
+  height: 2px;
+  overflow: hidden;
+  background: rgba(6, 182, 212, 0.28);
+}
+
+.pipeline-link::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  width: 35%;
+  background: #06b6d4;
+  animation: token-flow 1.8s ease-in-out infinite;
+}
+
+.timeline-track {
+  position: relative;
+  display: grid;
+  gap: 0;
+}
+
+.timeline-track::before {
+  position: absolute;
+  bottom: 28px;
+  left: 11px;
+  top: 28px;
+  width: 2px;
+  content: "";
+  background: linear-gradient(to bottom, #06b6d4, rgba(66, 71, 84, 0.6));
+}
+
+.timeline-item {
+  position: relative;
+  padding: 0 0 34px 42px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border: 3px solid rgba(6, 182, 212, 0.22);
+  border-radius: 999px;
+  background: #06b6d4;
+  box-shadow: 0 0 18px rgba(6, 182, 212, 0.65);
+}
+
+.loss-chart {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.loss-path {
+  stroke-dasharray: 780;
+  stroke-dashoffset: 780;
+  animation: draw-loss 2.6s ease forwards;
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: #06b6d4;
+  animation: blink 1s steps(2, start) infinite;
+}
+
+@keyframes token-flow {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(310%);
+  }
+}
+
+@keyframes draw-loss {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .pipeline-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pipeline-step {
+    min-height: 84px;
+  }
+
+  .pipeline-link {
+    bottom: -14px;
+    left: 50%;
+    right: auto;
+    top: auto;
+    width: 2px;
+    height: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .loss-path {
+    stroke-dashoffset: 0;
+  }
+}
