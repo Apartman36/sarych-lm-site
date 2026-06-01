@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-labelledby="title desc">
+  <title id="title">SARYCH-LM Neural Observatory end card</title>
+  <desc id="desc">Minimal dark end card for the SARYCH-LM Neural Observatory submission.</desc>
+  <defs>
+    <radialGradient id="cyanGlow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.22" />
+      <stop offset="48%" stop-color="#3b82f6" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#0a0a0f" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="line" x1="360" y1="0" x2="1560" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0" />
+      <stop offset="50%" stop-color="#06b6d4" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="#0a0a0f" />
+  <rect width="1920" height="1080" fill="url(#cyanGlow)" />
+  <g opacity="0.22">
+    <path d="M310 360 C570 240 760 470 960 330 C1160 190 1370 430 1610 300" fill="none" stroke="#06b6d4" stroke-width="2" />
+    <path d="M360 690 C620 520 800 760 1010 600 C1210 450 1390 690 1580 560" fill="none" stroke="#3b82f6" stroke-width="2" />
+    <circle cx="310" cy="360" r="5" fill="#06b6d4" />
+    <circle cx="960" cy="330" r="5" fill="#f59e0b" />
+    <circle cx="1610" cy="300" r="5" fill="#06b6d4" />
+    <circle cx="360" cy="690" r="5" fill="#3b82f6" />
+    <circle cx="1010" cy="600" r="5" fill="#06b6d4" />
+    <circle cx="1580" cy="560" r="5" fill="#3b82f6" />
+  </g>
+  <line x1="360" y1="428" x2="1560" y2="428" stroke="url(#line)" stroke-width="2" />
+  <text x="960" y="510" fill="#e4e1e9" font-family="Inter, Arial, sans-serif" font-size="72" font-weight="700" text-anchor="middle" letter-spacing="0">
+    SARYCH-LM Neural Observatory
+  </text>
+  <text x="960" y="590" fill="#06b6d4" font-family="Inter, Arial, sans-serif" font-size="32" font-weight="600" text-anchor="middle" letter-spacing="0">
+    Built with Google Stitch + OpenCode MCP
+  </text>
+  <text x="960" y="800" fill="#c2c6d6" font-family="Consolas, monospace" font-size="28" text-anchor="middle" letter-spacing="0">
+    apartman36.github.io/sarych-lm-site
+  </text>
+</svg>
