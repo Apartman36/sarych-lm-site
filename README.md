@@ -2,7 +2,7 @@
 
 A polished static website for the Google Stitch Challenge theme, "Build interfaces that feel alive."
 
-Live site placeholder: https://apartman36.github.io/sarych-lm-site/
+Live site: https://apartman36.github.io/sarych-lm-site/
 
 Model repo: https://github.com/Apartman36/sarych-lm  
 Stitch project: https://stitch.withgoogle.com/projects/7641294863595848179
@@ -71,3 +71,7 @@ The website keeps the Stitch concept direction while correcting factual details 
 - 10,000 training steps
 - 327,680,000 tokens processed
 - best validation loss 1.4933
+
+## License
+
+Released under the [MIT License](LICENSE).
